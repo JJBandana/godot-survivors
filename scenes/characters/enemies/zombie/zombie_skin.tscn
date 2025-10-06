@@ -1,0 +1,109 @@
+[gd_scene load_steps=28 format=3 uid="uid://daw5r244ssxr6"]
+
+[ext_resource type="PackedScene" uid="uid://cx5i4bugd8p2" path="res://assets/characters/zombie/Zombie.glb" id="1_jweq5"]
+[ext_resource type="Script" uid="uid://5en50g5cetyq" path="res://scenes/characters/enemies/zombie/zombie_skin.gd" id="2_yj6c2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jweq5"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_yj6c2"]
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_451l1"]
+animation = &"hurt"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_eifi1"]
+filter_enabled = true
+filters = ["", "%GeneralSkeleton:Chest", "%GeneralSkeleton:Head", "%GeneralSkeleton:LeftHand", "%GeneralSkeleton:LeftIndexDistal", "%GeneralSkeleton:LeftIndexIntermediate", "%GeneralSkeleton:LeftIndexProximal", "%GeneralSkeleton:LeftLittleDistal", "%GeneralSkeleton:LeftLittleIntermediate", "%GeneralSkeleton:LeftLittleProximal", "%GeneralSkeleton:LeftLowerArm", "%GeneralSkeleton:LeftMiddleDistal", "%GeneralSkeleton:LeftMiddleIntermediate", "%GeneralSkeleton:LeftMiddleProximal", "%GeneralSkeleton:LeftRingDistal", "%GeneralSkeleton:LeftRingIntermediate", "%GeneralSkeleton:LeftRingProximal", "%GeneralSkeleton:LeftThumbDistal", "%GeneralSkeleton:LeftThumbMetacarpal", "%GeneralSkeleton:LeftThumbProximal", "%GeneralSkeleton:LeftUpperArm", "%GeneralSkeleton:Neck", "%GeneralSkeleton:RightHand", "%GeneralSkeleton:RightIndexDistal", "%GeneralSkeleton:RightIndexIntermediate", "%GeneralSkeleton:RightIndexProximal", "%GeneralSkeleton:RightLittleDistal", "%GeneralSkeleton:RightLittleIntermediate", "%GeneralSkeleton:RightLittleProximal", "%GeneralSkeleton:RightLowerArm", "%GeneralSkeleton:RightMiddleDistal", "%GeneralSkeleton:RightMiddleIntermediate", "%GeneralSkeleton:RightMiddleProximal", "%GeneralSkeleton:RightRingDistal", "%GeneralSkeleton:RightRingIntermediate", "%GeneralSkeleton:RightRingProximal", "%GeneralSkeleton:RightThumbDistal", "%GeneralSkeleton:RightThumbMetacarpal", "%GeneralSkeleton:RightThumbProximal", "%GeneralSkeleton:RightUpperArm", "%GeneralSkeleton:Spine", "%GeneralSkeleton:UpperChest"]
+sync = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h5h42"]
+animation = &"die"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p28c8"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_63si5"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8evm7"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3mxw2"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cssur"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tjl22"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_18obs"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_psigm"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s1l1y"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vk4w0"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3kw4a"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r3j4r"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gye45"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lmo1v"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_knss7"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aixt7"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jweq5"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_egxq7"]
+states/Start/position = Vector2(146, 100)
+states/die/node = SubResource("AnimationNodeAnimation_h5h42")
+states/die/position = Vector2(569, 100)
+states/idle/node = SubResource("AnimationNodeAnimation_p28c8")
+states/idle/position = Vector2(305, 100)
+states/run/node = SubResource("AnimationNodeAnimation_63si5")
+states/run/position = Vector2(569, 247)
+states/walk/node = SubResource("AnimationNodeAnimation_8evm7")
+states/walk/position = Vector2(305, 247)
+transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_3mxw2"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_cssur"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_tjl22"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_18obs"), "run", "idle", SubResource("AnimationNodeStateMachineTransition_psigm"), "run", "die", SubResource("AnimationNodeStateMachineTransition_s1l1y"), "die", "run", SubResource("AnimationNodeStateMachineTransition_vk4w0"), "die", "idle", SubResource("AnimationNodeStateMachineTransition_3kw4a"), "idle", "die", SubResource("AnimationNodeStateMachineTransition_r3j4r"), "die", "walk", SubResource("AnimationNodeStateMachineTransition_gye45"), "walk", "die", SubResource("AnimationNodeStateMachineTransition_lmo1v"), "walk", "run", SubResource("AnimationNodeStateMachineTransition_knss7"), "run", "walk", SubResource("AnimationNodeStateMachineTransition_aixt7"), "die", "End", SubResource("AnimationNodeStateMachineTransition_jweq5")]
+graph_offset = Vector2(0, -16)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_hu2yr"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_5k50h"]
+graph_offset = Vector2(-543.78076, -37.632805)
+nodes/output/position = Vector2(640, 120)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_egxq7")
+nodes/StateMachine/position = Vector2(-400, 120)
+nodes/HurtShot/node = SubResource("AnimationNodeOneShot_eifi1")
+nodes/HurtShot/position = Vector2(60, 120)
+nodes/HurtAnimation/node = SubResource("AnimationNodeAnimation_451l1")
+nodes/HurtAnimation/position = Vector2(-320, 380)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_hu2yr")
+nodes/TimeScale/position = Vector2(-140, 320)
+nodes/AttackShot/node = SubResource("AnimationNodeOneShot_yj6c2")
+nodes/AttackShot/position = Vector2(400, 160)
+nodes/Attack/node = SubResource("AnimationNodeAnimation_jweq5")
+nodes/Attack/position = Vector2(140, 440)
+node_connections = [&"output", 0, &"AttackShot", &"HurtShot", 0, &"StateMachine", &"HurtShot", 1, &"TimeScale", &"TimeScale", 0, &"HurtAnimation", &"AttackShot", 0, &"HurtShot", &"AttackShot", 1, &"Attack"]
+
+[node name="ZombieSkin" instance=ExtResource("1_jweq5")]
+script = ExtResource("2_yj6c2")
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2"]
+tree_root = SubResource("AnimationNodeBlendTree_5k50h")
+anim_player = NodePath("../AnimationPlayer")
+parameters/HurtShot/active = false
+parameters/HurtShot/internal_active = false
+parameters/HurtShot/request = 0
+parameters/TimeScale/scale = 3.0
+parameters/AttackShot/active = false
+parameters/AttackShot/internal_active = false
+parameters/AttackShot/request = 0
